@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Home - Billing System</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Product Inventory</h1>
+        
+        <div class="nav-links">
+            <a href="/add_product">Add Product</a>
+            <a href="/billing">Generate Bill</a>
+            <a href="/report">View Report</a>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        {% if products %}
+        <table>
+            <tr>
+                <th>Name</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>Status</th>
+            </tr>
+            {% for p in products %}
+            <tr>
+                <td>{{p.name}}</td>
+                <td>₹{{p.price}}</td>
+                <td>{{p.quantity}}</td>
+                <td>
+                    {% if p.quantity > 0 %}
+                        In Stock
+                    {% else %}
+                        Out of Stock
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+        {% else %}
+        <p>No products added yet.</p>
+        {% endif %}
+    </div>
+</body>
+</html>

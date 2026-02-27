@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>View Bill</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h2>Bill #{{bill.id}}</h2>
+
+        <div class="bill-header">
+            <p><strong>Date:</strong> 
+                {{bill.bill_date.strftime('%d-%m-%Y %H:%M')}}
+            </p>
+            <p><strong>Total:</strong> ₹{{"%.2f"|format(bill.total_amount)}}</p>
+        </div>
+
+        <table>
+            <tr>
+                <th>Product</th>
+                <th>Price</th>
+                <th>Qty</th>
+                <th>Subtotal</th>
+            </tr>
+            {% for item in items %}
+            <tr>
+                <td>{{item.product_name}}</td>
+                <td>₹{{item.price}}</td>
+                <td>{{item.quantity}}</td>
+                <td>₹{{item.subtotal}}</td>
+            </tr>
+            {% endfor %}
+            <tr style="font-weight: bold;">
+                <td colspan="3" style="text-align: right;">Total:</td>
+                <td>₹{{"%.2f"|format(bill.total_amount)}}</td>
+            </tr>
+        </table>
+
+        <div style="text-align: center; margin-top: 20px;">
+            <button onclick="window.print()">Print Bill</button>
+            <a href="/" class="btn btn-secondary">Back to Home</a>
+        </div>
+    </div>
+</body>
+</html>

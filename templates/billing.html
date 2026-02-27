@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Generate Bill</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h2>Generate Bill</h2>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        {% if products %}
+        <form method="POST" id="billForm">
+            <div style="margin-bottom: 15px;">
+                <label>
+                    <input type="checkbox" id="selectAll" onclick="toggleAll(this)">
+                    Select All
+                </label>
+            </div>
+
+            {% for p in products %}
+            <div class="product-item">
+                <input type="checkbox" name="product" value="{{p.id}}" 
+                       class="product-select" onchange="updateTotal()">
+                <strong>{{p.name}}</strong> - ₹{{p.price}}
+                <br>
+                <div style="margin-left: 25px; margin-top: 5px;">
+                    Quantity: 
+                    <input type="number" name="qty_{{p.id}}" value="1" min="1" 
+                           max="{{p.quantity}}" class="quantity-input" 
+                           onchange="updateTotal()">
+                    <span class="stock-info">(Available: {{p.quantity}})</span>
+                </div>
+            </div>
+            {% endfor %}
+
+            <div style="margin-top: 20px; padding: 15px; background-color: #f9f9f9; border: 1px solid #ddd;">
+                <h3>Total Amount: ₹<span id="totalAmount">0.00</span></h3>
+                <button type="submit">Generate Bill</button>
+                <a href="/" class="btn btn-secondary">Cancel</a>
+            </div>
+        </form>
+        {% else %}
+        <p>No products available.</p>
+        <a href="/add_product" class="btn">Add Products</a>
+        {% endif %}
+
+        <div class="back-link">
+            <a href="/">← Back to Home</a>
+        </div>
+    </div>
+
+    <script>
+        function toggleAll(source) {
+            checkboxes = document.getElementsByClassName('product-select');
+            for(var i = 0; i < checkboxes.length; i++) {
+                checkboxes[i].checked = source.checked;
+            }
+            updateTotal();
+        }
+
+        function updateTotal() {
+            let total = 0;
+            let products = document.querySelectorAll('.product-item');
+            
+            products.forEach(product => {
+                let checkbox = product.querySelector('.product-select');
+                let quantity = product.querySelector('.quantity-input');
+                
+                if (checkbox.checked) {
+                    let priceText = product.innerHTML.match(/₹([0-9.]+)/)[1];
+                    let price = parseFloat(priceText);
+                    let qty = parseInt(quantity.value) || 1;
+                    total += price * qty;
+                }
+            });
+            
+            document.getElementById('totalAmount').innerText = total.toFixed(2);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sales Report</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h2>Sales Report</h2>
+
+        <div style="text-align: center; margin: 20px 0;">
+            <div class="stat-box">
+                <h3>Total Bills</h3>
+                <div class="stat-value">{{summary.total_bills}}</div>
+            </div>
+            <div class="stat-box">
+                <h3>Total Revenue</h3>
+                <div class="stat-value">₹{{"%.2f"|format(summary.total_revenue)}}</div>
+            </div>
+            <div class="stat-box">
+                <h3>Average Bill</h3>
+                <div class="stat-value">₹{{"%.2f"|format(summary.avg_bill_amount)}}</div>
+            </div>
+        </div>
+
+        {% if top_products %}
+        <h3>Top Products</h3>
+        <table>
+            <tr>
+                <th>Product</th>
+                <th>Sold</th>
+                <th>Quantity</th>
+                <th>Revenue</th>
+            </tr>
+            {% for product in top_products %}
+            <tr>
+                <td>{{product.name}}</td>
+                <td>{{product.times_sold}}</td>
+                <td>{{product.total_quantity}}</td>
+                <td>₹{{"%.2f"|format(product.total_revenue)}}</td>
+            </tr>
+            {% endfor %}
+        </table>
+        {% endif %}
+
+        {% if recent_bills %}
+        <h3>Recent Bills</h3>
+        <table>
+            <tr>
+                <th>Bill #</th>
+                <th>Date</th>
+                <th>Amount</th>
+                <th>Action</th>
+            </tr>
+            {% for bill in recent_bills %}
+            <tr>
+                <td>{{bill.id}}</td>
+                <td>{{bill.bill_date.strftime('%d-%m-%Y %H:%M')}}</td>
+                <td>₹{{"%.2f"|format(bill.total_amount)}}</td>
+                <td><a href="{{ url_for('view_bill', bill_id=bill.id) }}">View</a></td>
+            </tr>
+            {% endfor %}
+        </table>
+        {% endif %}
+
+        <div class="back-link">
+            <a href="/">← Back to Home</a>
+        </div>
+    </div>
+</body>
+</html>
